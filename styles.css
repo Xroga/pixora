@@ -270,3 +270,7 @@ section { position: relative; z-index: 1; }
   *, *::before, *::after { animation-duration: .001ms !important; transition-duration: .001ms !important; }
   html { scroll-behavior: auto; }
 }
+
+
+/* hidden attribute always wins over display rules */
+[hidden] { display: none !important; }
