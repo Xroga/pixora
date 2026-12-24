@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pixora — Free AI Image Generator, Open Source</title>
+  <meta name="description" content="Pixora turns text prompts into stunning AI images for free. No sign-up, no API key, open source under the MIT license." />
+  <meta name="theme-color" content="#2563eb" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%232563eb'/><circle cx='50' cy='50' r='22' fill='%23ff8a3d'/><circle cx='50' cy='50' r='10' fill='%23fff'/></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg-orbs" aria-hidden="true"><span class="orb orb-1"></span><span class="orb orb-2"></span><span class="orb orb-3"></span></div>
+
+  <!-- ===== NAV ===== -->
+  <header class="nav" id="top">
+    <div class="container nav-inner">
+      <a class="brand" href="#top" aria-label="Pixora home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="26" height="26"><rect width="32" height="32" rx="9" fill="#2563eb"/><circle cx="16" cy="16" r="7.5" fill="#ff8a3d"/><circle cx="16" cy="16" r="3.2" fill="#fff"/></svg>
+        </span>
+        <span class="brand-name">Pixora</span>
+        <span class="brand-tag">Open Source</span>
+      </a>
+      <nav class="nav-links" aria-label="Main">
+        <a href="#studio">Studio</a>
+        <a href="#features">Features</a>
+        <a href="#how">How it works</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <div class="nav-actions">
+        <a class="btn btn-ghost" href="https://github.com/Xroga/pixora" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M12 .5a12 12 0 0 0-3.79 23.39c.6.11.82-.26.82-.58v-2.03c-3.34.73-4.04-1.61-4.04-1.61-.55-1.39-1.33-1.76-1.33-1.76-1.09-.75.08-.73.08-.73 1.2.08 1.84 1.24 1.84 1.24 1.07 1.83 2.81 1.3 3.5 1 .1-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.13-.3-.54-1.52.11-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6.02 0c2.29-1.55 3.3-1.23 3.3-1.23.65 1.66.24 2.88.12 3.18.77.84 1.23 1.91 1.23 3.22 0 4.61-2.81 5.63-5.49 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.22.7.83.58A12 12 0 0 0 12 .5Z"/></svg>
+          GitHub
+        </a>
+        <a class="btn btn-primary" href="#studio">Generate free</a>
+      </div>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    </div>
+  </header>
+
+  <!-- ===== HERO ===== -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <span class="pill"><span class="dot"></span> 100% free · No sign-up · MIT licensed</span>
+        <h1>Turn words into <span class="grad">stunning images</span> in seconds.</h1>
+        <p class="lead">Pixora is a free, open-source AI image generator. Type what you imagine, pick a style, and download high-resolution art — no account, no API key, no cost.</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary btn-lg" href="#studio">Start generating <span aria-hidden="true">→</span></a>
+          <a class="btn btn-outline btn-lg" href="#how">See how it works</a>
+        </div>
+        <ul class="hero-stats" aria-label="Highlights">
+          <li><strong>∞</strong><span>Free images</span></li>
+          <li><strong>0</strong><span>Sign-ups needed</span></li>
+          <li><strong>8+</strong><span>Art styles</span></li>
+          <li><strong>MIT</strong><span>Open source</span></li>
+        </ul>
+      </div>
+
+      <div class="hero-visual" aria-hidden="true">
+        <div class="visual-card vc-back"></div>
+        <div class="visual-card vc-mid"></div>
+        <div class="visual-card vc-front">
+          <div class="vc-prompt"><span class="vc-spark">✦</span> neon city in the rain, cinematic, 35mm</div>
+          <div class="vc-art"></div>
+          <div class="vc-bar"><span></span><span></span><span></span></div>
+        </div>
+        <div class="float-chip chip-1"><span>✦</span> Generated in 4s</div>
+        <div class="float-chip chip-2"><span>⬇</span> HD download</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== STUDIO ===== -->
+  <section class="studio" id="studio">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">The Studio</span>
+        <h2>Describe it. <span class="grad">Generate it.</span></h2>
+        <p>Your prompt goes straight to a free open image model. Everything runs in your browser — nothing to install.</p>
+      </div>
+
+      <div class="studio-shell">
+        <form class="studio-panel" id="genForm" autocomplete="off">
+          <label class="field-label" for="prompt">Your prompt</label>
+          <div class="prompt-wrap">
+            <textarea id="prompt" name="prompt" rows="4" maxlength="600" placeholder="A cozy cabin in a snowy forest at sunset, warm window light, cinematic, ultra detailed…" required></textarea>
+            <div class="prompt-foot"><button type="button" class="link-btn" id="surpriseBtn">✦ Surprise me</button><span id="charCount">0 / 600</span></div>
+          </div>
+
+          <div class="prompt-ideas" id="promptIdeas" aria-label="Example prompts">
+            <button type="button" class="idea">Neon city in the rain, cinematic 35mm</button>
+            <button type="button" class="idea">A red fox in a snowy pine forest, golden hour</button>
+            <button type="button" class="idea">Minimal product shot of a blue sneaker on orange backdrop</button>
+            <button type="button" class="idea">Floating islands above a turquoise ocean, fantasy art</button>
+            <button type="button" class="idea">Retro-futuristic orange sports car, studio lighting</button>
+          </div>
+
+          <div class="controls">
+            <div class="control">
+              <label class="field-label">Style</label>
+              <div class="chips" id="styleChips" role="radiogroup" aria-label="Art style">
+                <button type="button" class="chip active" data-style="none" role="radio" aria-checked="true">None</button>
+                <button type="button" class="chip" data-style="photorealistic, 8k, sharp focus, natural lighting, professional photography" role="radio" aria-checked="false">Photo</button>
+                <button type="button" class="chip" data-style="digital art, vibrant colors, trending on artstation" role="radio" aria-checked="false">Digital art</button>
+                <button type="button" class="chip" data-style="anime style, studio ghibli inspired, detailed background" role="radio" aria-checked="false">Anime</button>
+                <button type="button" class="chip" data-style="3d render, octane render, soft studio lighting, high detail" role="radio" aria-checked="false">3D render</button>
+                <button type="button" class="chip" data-style="minimal flat vector illustration, clean lines, bold shapes" role="radio" aria-checked="false">Flat vector</button>
+                <button type="button" class="chip" data-style="oil painting, visible brush strokes, fine art" role="radio" aria-checked="false">Oil painting</button>
+                <button type="button" class="chip" data-style="watercolor painting, soft washes, paper texture" role="radio" aria-checked="false">Watercolor</button>
+                <button type="button" class="chip" data-style="cyberpunk, neon glow, futuristic, cinematic" role="radio" aria-checked="false">Cyberpunk</button>
+              </div>
+            </div>
+
+            <div class="control-row">
+              <div class="control">
+                <label class="field-label" for="ratio">Aspect ratio</label>
+                <select id="ratio">
+                  <option value="1024x1024" selected>Square · 1:1</option>
+                  <option value="1280x720">Landscape · 16:9</option>
+                  <option value="720x1280">Portrait · 9:16</option>
+                  <option value="1024x768">Classic · 4:3</option>
+                  <option value="768x1024">Portrait · 3:4</option>
+                </select>
+              </div>
+              <div class="control">
+                <label class="field-label" for="count">Images</label>
+                <select id="count">
+                  <option value="1">1 image</option>
+                  <option value="2" selected>2 images</option>
+                  <option value="4">4 images</option>
+                </select>
+              </div>
+              <div class="control">
+                <label class="field-label" for="seed">Seed <span class="hint">(optional)</span></label>
+                <input id="seed" type="number" min="0" max="999999999" placeholder="Random" inputmode="numeric" />
+              </div>
+            </div>
+          </div>
+
+          <button class="btn btn-primary btn-lg btn-block" type="submit" id="generateBtn">
+            <span class="btn-label">✦ Generate images</span>
+            <span class="btn-spinner" hidden></span>
+          </button>
+          <p class="fineprint">Free public image API · images arrive in ~3–10 seconds · nothing is stored</p>
+        </form>
+
+        <div class="results" id="results" aria-live="polite">
+          <div class="results-empty" id="resultsEmpty">
+            <div class="empty-icon">🖼️</div>
+            <h3>Your creations appear here</h3>
+            <p>Write a prompt on the left and hit <strong>Generate</strong>. Try one of the example prompts if you need inspiration.</p>
+          </div>
+          <div class="results-grid" id="resultsGrid" hidden></div>
+          <div class="results-actions" id="resultsActions" hidden>
+            <button class="btn btn-outline" type="button" id="againBtn">↻ Generate again</button>
+            <button class="btn btn-ghost" type="button" id="clearBtn">Clear</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FEATURES ===== -->
+  <section class="features" id="features">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Why Pixora</span>
+        <h2>Everything you need to <span class="grad">create</span>, nothing you don't.</h2>
+      </div>
+      <div class="feature-grid">
+        <article class="feature-card">
+          <div class="f-icon blue">💸</div>
+          <h3>Free forever</h3>
+          <p>No credits, no subscription, no watermark. Generate as many images as you like with the open public model.</p>
+        </article>
+        <article class="feature-card">
+          <div class="f-icon orange">⚡</div>
+          <h3>Instant results</h3>
+          <p>Type a prompt and get images in seconds. Batch up to 4 variations at once with different seeds.</p>
+        </article>
+        <article class="feature-card">
+          <div class="f-icon blue">🎨</div>
+          <h3>Styles &amp; ratios</h3>
+          <p>Photo, anime, 3D, watercolor, cyberpunk and more. Square, landscape and portrait formats for any use.</p>
+        </article>
+        <article class="feature-card">
+          <div class="f-icon orange">🔓</div>
+          <h3>Open source</h3>
+          <p>MIT licensed and readable end to end. Fork it, self-host it, swap in any model endpoint you like.</p>
+        </article>
+        <article class="feature-card">
+          <div class="f-icon blue">🔒</div>
+          <h3>No account needed</h3>
+          <p>There is nothing to sign up for. Prompts run directly from your browser to the image endpoint.</p>
+        </article>
+        <article class="feature-card">
+          <div class="f-icon orange">⬇️</div>
+          <h3>Download HD</h3>
+          <p>Save any result as a full-resolution image with one click, or copy the direct image link.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== HOW ===== -->
+  <section class="how" id="how">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">How it works</span>
+        <h2>Three steps to <span class="grad">your next image.</span></h2>
+      </div>
+      <ol class="steps">
+        <li class="step">
+          <span class="step-num">01</span>
+          <h3>Describe your idea</h3>
+          <p>Write a clear prompt: subject, setting, mood and lighting. Add a style chip for instant art direction.</p>
+        </li>
+        <li class="step">
+          <span class="step-num">02</span>
+          <h3>Pick size &amp; count</h3>
+          <p>Choose an aspect ratio for wallpapers, posts or prints, and generate up to four variations at once.</p>
+        </li>
+        <li class="step">
+          <span class="step-num">03</span>
+          <h3>Download &amp; share</h3>
+          <p>Save any image in full resolution, or copy its link. No watermark, no attribution required.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ===== FAQ ===== -->
+  <section class="faq" id="faq">
+    <div class="container narrow">
+      <div class="section-head">
+        <span class="eyebrow">FAQ</span>
+        <h2>Questions, <span class="grad">answered.</span></h2>
+      </div>
+      <details open>
+        <summary>Is Pixora really free?</summary>
+        <p>Yes. Pixora uses a free public image generation endpoint, so there are no credits, fees or sign-up required. You can generate as many images as the shared service allows.</p>
+      </details>
+      <details>
+        <summary>Do I need an API key?</summary>
+        <p>No. The site calls the public endpoint directly from your browser. If you self-host and want higher limits, you can point <code>app.js</code> at your own endpoint or key.</p>
+      </details>
+      <details>
+        <summary>Can I use the images commercially?</summary>
+        <p>Images are generated by an open model and Pixora adds no watermark or licence restriction. As with any AI output, check the rules of the model provider and your local law before commercial use.</p>
+      </details>
+      <details>
+        <summary>How do I self-host or contribute?</summary>
+        <p>It is a static site: clone the repo and open <code>index.html</code>, or serve it with any static host. Pull requests and ideas are welcome on <a href="https://github.com/Xroga/pixora" target="_blank" rel="noopener">GitHub</a>.</p>
+      </details>
+    </div>
+  </section>
+
+  <!-- ===== CTA ===== -->
+  <section class="cta-band">
+    <div class="container cta-inner">
+      <div>
+        <h2>Ready to make something beautiful?</h2>
+        <p>Open the studio and type your first prompt — it takes five seconds.</p>
+      </div>
+      <div class="cta-buttons">
+        <a class="btn btn-light btn-lg" href="#studio">Open the Studio</a>
+        <a class="btn btn-ghost-light btn-lg" href="https://github.com/Xroga/pixora" target="_blank" rel="noopener">Star on GitHub ★</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32" width="24" height="24"><rect width="32" height="32" rx="9" fill="#2563eb"/><circle cx="16" cy="16" r="7.5" fill="#ff8a3d"/><circle cx="16" cy="16" r="3.2" fill="#fff"/></svg></span>
+        <span class="brand-name">Pixora</span>
+      </div>
+      <p class="footer-note">Free AI image generator · Open source under the MIT License · Built with the public Pollinations image API.</p>
+      <div class="footer-links">
+        <a href="#studio">Studio</a>
+        <a href="#features">Features</a>
+        <a href="https://github.com/Xroga/pixora" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
