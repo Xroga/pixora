@@ -4,6 +4,7 @@
   'use strict';
 
   const API_BASE = 'https://image.pollinations.ai/prompt/';
+  const MIN_GAP_MS = 46000; // anonymous free tier: ~1 image per 45 seconds
   const $ = (sel, root = document) => root.querySelector(sel);
   const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
 
@@ -38,11 +39,13 @@
     'A retro orange camper van parked by the ocean at sunset'
   ];
 
-  const state = { style: 'none', busy: false, lastPrompt: '', lastSeed: null };
+  const state = { style: 'none', busy: false, lastRequestAt: 0 };
+  let runId = 0;
 
   /* ---------- helpers ---------- */
   const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
   const randomSeed = () => Math.floor(Math.random() * 1000000000);
+  const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
   function buildPrompt() {
     const base = promptEl.value.trim();
@@ -74,15 +77,14 @@
     generateBtn.disabled = busy;
     spinner.hidden = !busy;
     btnLabel.textContent = busy ? 'Creating your images…' : '✦ Generate images';
-    document.body.classList.toggle('busy', busy);
   }
 
   function updateCount() {
     charCount.textContent = `${promptEl.value.length} / ${promptEl.maxLength}`;
   }
 
-  /* ---------- generation ---------- */
-  function generate() {
+  /* ---------- generation (queued to respect the free rate limit) ---------- */
+  async function generate() {
     if (state.busy) return;
 
     const prompt = buildPrompt();
@@ -95,8 +97,8 @@
     const [width, height] = ratioEl.value.split('x').map(Number);
     const count = Number(countEl.value) || 1;
     const baseSeed = seedEl.value !== '' ? Math.max(0, Number(seedEl.value) | 0) : randomSeed();
-    state.lastPrompt = promptEl.value.trim();
-    state.lastSeed = baseSeed;
+
+    const myRun = ++runId;
 
     resultsEmpty.hidden = true;
     resultsActions.hidden = true;
@@ -105,45 +107,63 @@
     resultsGrid.classList.toggle('single', count === 1);
     const kind = ratioKind(ratioEl.value);
 
-    setBusy(true);
-
+    const cards = [];
     for (let i = 0; i < count; i++) {
       const seed = baseSeed + i;
       const url = buildUrl(prompt, { width, height, seed });
       const card = createCard({ url, prompt, seed, width, height, kind });
       resultsGrid.appendChild(card);
+      cards.push(card);
     }
 
-    let pending = count;
-    const done = () => {
-      pending -= 1;
-      if (pending === 0) {
-        setBusy(false);
-        resultsActions.hidden = false;
-      }
-    };
+    setBusy(true);
 
-    $$('.result-card', resultsGrid).forEach((card) => {
+    for (let i = 0; i < cards.length; i++) {
+      if (myRun !== runId) return; // a newer run replaced this one
+      const card = cards[i];
       const img = $('img', card);
       const media = $('.result-media', card);
       const msg = $('.result-msg', card);
 
-      img.addEventListener('load', () => {
-        media.classList.remove('loading');
-        msg.textContent = '';
-        done();
-      });
+      const cardVisible = !resultsGrid.contains(card) ? false : true;
 
-      img.addEventListener('error', () => {
-        media.classList.remove('loading');
-        media.classList.add('error');
-        msg.textContent = 'The image service did not respond. Try again or change the prompt.';
-        card.dataset.failed = 'true';
-        done();
-      });
+      // Wait for the next free slot when several images are requested
+      let wait = state.lastRequestAt + MIN_GAP_MS - Date.now();
+      if (i > 0 && wait > 0) {
+        while (wait > 0) {
+          if (myRun !== runId || !resultsGrid.contains(card)) return;
+          msg.textContent = `Queued for a free slot… ${Math.ceil(wait / 1000)}s`;
+          await sleep(Math.min(1000, wait));
+          wait = state.lastRequestAt + MIN_GAP_MS - Date.now();
+        }
+      }
+      if (myRun !== runId || !resultsGrid.contains(card)) return;
 
-      img.src = card.dataset.url;
-    });
+      state.lastRequestAt = Date.now();
+      msg.textContent = 'Generating…';
+
+      await new Promise((resolve) => {
+        img.addEventListener('load', () => {
+          if (cardVisible) {
+            media.classList.remove('loading');
+            msg.textContent = '';
+          }
+          resolve();
+        }, { once: true });
+        img.addEventListener('error', () => {
+          media.classList.remove('loading');
+          media.classList.add('error');
+          msg.textContent = 'The image service did not respond. Try again in a moment.';
+          card.dataset.failed = 'true';
+          resolve();
+        }, { once: true });
+        img.src = card.dataset.url;
+      });
+    }
+
+    if (myRun !== runId) return;
+    setBusy(false);
+    resultsActions.hidden = false;
   }
 
   function createCard({ url, prompt, seed, width, height, kind }) {
@@ -157,7 +177,7 @@
 
     const msg = document.createElement('span');
     msg.className = 'result-msg';
-    msg.textContent = 'Generating…';
+    msg.textContent = 'Starting…';
 
     const img = document.createElement('img');
     img.alt = `AI generated image for prompt: ${prompt}`;
@@ -253,6 +273,8 @@
   });
 
   clearBtn.addEventListener('click', () => {
+    runId++;
+    setBusy(false);
     resultsGrid.innerHTML = '';
     resultsGrid.hidden = true;
     resultsActions.hidden = true;
