@@ -125,8 +125,6 @@
       const media = $('.result-media', card);
       const msg = $('.result-msg', card);
 
-      const cardVisible = !resultsGrid.contains(card) ? false : true;
-
       // Wait for the next free slot when several images are requested
       let wait = state.lastRequestAt + MIN_GAP_MS - Date.now();
       if (i > 0 && wait > 0) {
@@ -144,10 +142,8 @@
 
       await new Promise((resolve) => {
         img.addEventListener('load', () => {
-          if (cardVisible) {
-            media.classList.remove('loading');
-            msg.textContent = '';
-          }
+          media.classList.remove('loading');
+          msg.textContent = '';
           resolve();
         }, { once: true });
         img.addEventListener('error', () => {
@@ -312,5 +308,7 @@
     targets.forEach((el) => io.observe(el));
   }
 
+  // Start with a single image for an instant first result
+  countEl.value = '1';
   updateCount();
 })();
